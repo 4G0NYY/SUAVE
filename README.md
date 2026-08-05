@@ -49,20 +49,24 @@ npm run preview
 
 ## Deploying to GitHub Pages
 
+Live at **https://suave.ramon.moe**.
+
 The workflow in `.github/workflows/deploy.yml` builds and publishes on every push to
 `main`. One time setup in the repository:
 
 1. Go to **Settings, Pages**
 2. Set **Source** to **GitHub Actions**
-3. Push to `main`
+3. Set **Custom domain** to `suave.ramon.moe` and wait for the DNS check to pass
+4. Tick **Enforce HTTPS** once the certificate has been issued
 
-The site then lives at `https://<user>.github.io/SUAVE/`.
+The DNS side is a `CNAME` record pointing `suave.ramon.moe` at `4g0nyy.github.io`, and
+`public/CNAME` carries the same domain into every build so a deploy never drops it.
 
-`vite.config.js` sets the base path to `/SUAVE/` because that is the repository name. If
-you rename the repository or move to a custom domain, set the base accordingly:
+Because the site sits at a domain root, `vite.config.js` uses `/` as the base path. To
+build for the bare project path at `4g0nyy.github.io/SUAVE/` instead:
 
 ```bash
-SUAVE_BASE=/ npm run build
+SUAVE_BASE=/SUAVE/ npm run build
 ```
 
 ## Auto launching on the cinema PC
@@ -73,13 +77,13 @@ the startup folder, which you reach with `Win+R` and `shell:startup`.
 Target for Microsoft Edge:
 
 ```
-"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --kiosk "https://4G0NYY.github.io/SUAVE/" --edge-kiosk-type=fullscreen --no-first-run
+"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --kiosk "https://suave.ramon.moe/" --edge-kiosk-type=fullscreen --no-first-run
 ```
 
 Target for Chrome:
 
 ```
-"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk "https://4G0NYY.github.io/SUAVE/"
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk "https://suave.ramon.moe/"
 ```
 
 Two extra things worth doing on that machine:

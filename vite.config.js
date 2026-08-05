@@ -2,9 +2,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// The repo is served from https://<user>.github.io/SUAVE/, so assets need that base.
-// Override with SUAVE_BASE=/ when hosting on a custom domain or locally from a server root.
-const base = process.env.SUAVE_BASE ?? '/SUAVE/'
+// Served from https://suave.ramon.moe/, which is a domain root, so assets sit at /.
+// Override with SUAVE_BASE=/SUAVE/ to serve from the bare github.io project path instead.
+const base = process.env.SUAVE_BASE ?? '/'
 
 export default defineConfig({
   base,
