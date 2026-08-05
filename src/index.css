@@ -1,0 +1,157 @@
+@import 'tailwindcss';
+
+/* SUAVE theme: near black base with blacklight violet accents.
+   Colour is never the only signal. Focus, selection and state always
+   carry a brightness or outline change as well. */
+@theme {
+  --color-void: #07050c;
+  --color-abyss: #0b0714;
+  --color-surface: #130c21;
+  --color-surface-2: #1b1130;
+  --color-edge: #2b1c4a;
+  --color-edge-bright: #3f2a68;
+
+  --color-text: #efeaf8;
+  --color-muted: #a495c4;
+  --color-faint: #6f6191;
+
+  --color-accent: #a855f7;
+  --color-accent-soft: #c084fc;
+  --color-accent-deep: #7c3aed;
+
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-void);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Big screens sit far away. Nothing should be selectable by accident
+     when someone waves a remote at it. */
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--color-accent-deep);
+    color: #fff;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  /* Scrollbars inside panels */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-edge-bright) transparent;
+  }
+}
+
+/* Defined with @utility rather than a plain utilities layer, otherwise
+   variants such as focus-visible: would never be generated. */
+@utility glow-text {
+  text-shadow: 0 0 34px color-mix(in oklab, var(--color-accent) 45%, transparent);
+}
+
+/* The focus ring is deliberately thick and bright. Focus never relies on
+   hue alone, which keeps it readable across the room and for colourblind eyes. */
+@utility ring-focus {
+  box-shadow:
+    0 0 0 2px var(--color-void),
+    0 0 0 4px var(--color-accent-soft),
+    0 0 28px color-mix(in oklab, var(--color-accent) 40%, transparent);
+}
+
+@utility panel {
+  background: color-mix(in oklab, var(--color-surface) 92%, transparent);
+  border: 1px solid var(--color-edge);
+  backdrop-filter: blur(14px);
+}
+
+@utility animate-in-up {
+  animation: in-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-fade {
+  animation: fade 0.25s ease both;
+}
+
+@utility animate-pop {
+  animation: pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes in-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.08);
+  }
+}
+
+.bg-drift {
+  animation: drift 26s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
